@@ -1,0 +1,24 @@
+/*
+Valid Anagram
+Given two strings s and t, return true if the two strings are anagrams of each other, otherwise return false.
+Leetcode 242
+HashMap more optimal code
+*/
+class Solution {
+public:
+    bool isAnagram(string s, string t) {
+        if(s.length() != t.length()){
+            return false;
+        }
+        unordered_map<char,int> countS;
+        unordered_map<char,int> countT;
+
+        for(int i = 0; i < s.length(); i++){
+            countS[s[i]]++;
+            countT[t[i]]++;
+        }
+
+        return countS == countT;
+
+    }
+};
